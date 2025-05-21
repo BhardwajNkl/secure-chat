@@ -1,0 +1,10 @@
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app.module';
+import {FastifyAdapter, NestFastifyApplication} from "@nestjs/platform-fastify";
+async function bootstrap() {
+  const app = await NestFactory.create<NestFastifyApplication>(AppModule, new FastifyAdapter());
+  app.enableCors();
+  await app.listen(process.env.APP_PORT ?? 3000);
+  console.log(`App started on port: ${process.env.APP_PORT || 3000}`);
+}
+bootstrap();
