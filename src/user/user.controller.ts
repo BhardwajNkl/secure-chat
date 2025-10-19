@@ -1,27 +1,19 @@
-import { Body, Controller, Get, Post, Query } from "@nestjs/common";
+import { Body, Controller, Get, HttpCode, Post, Query } from "@nestjs/common";
 import { UserService } from "./user.service";
-
-type GenerateNewNumberDto = {
-    password: string;
-}
+import { RegisterDto } from "./DTO/register.dto";
+import { LoginDto } from "./DTO/login.dto";
 
 @Controller('user')
 export class UserController {
     constructor(private readonly userService: UserService) { }
-    @Post('generate-new-number')
-    public async generateNewNumber(@Body() requestBody: GenerateNewNumberDto) {
-        const generatedNumber = await this.userService.generateNewNumber(requestBody.password);
-        return { generatedNumber };
+    @Post('register')
+    public async register(@Body() registerDto: RegisterDto) {
+        return await this.userService.register(registerDto.password);
     }
 
-    @Get('users')
-    public async getUsers() {
-        const data = this.userService.getUsers();
-        return data;
-    }
-
-    @Get('check-if-user-exists')
-    public async checkIfUserExists(@Query('secureChatNumber') secureChatNumber: string){
-        return this.userService.checkIfUserExists(secureChatNumber);
+    @Post('login')
+    @HttpCode(200)
+    public async login(@Body() loginDto: LoginDto){
+        return this.userService.login(loginDto.secureChatNumber, loginDto.password);
     }
 }
