@@ -1,5 +1,6 @@
 import { Exclude } from "class-transformer";
-import { Column, Entity, PrimaryColumn } from "typeorm";
+import { Column, Entity, JoinTable, ManyToMany, OneToMany, PrimaryColumn } from "typeorm";
+import { UserContact } from "./user-contact.entity";
 
 @Entity()
 export class User {
@@ -10,4 +11,7 @@ export class User {
     @Column()
     @Exclude()
     password: string;
+
+    @OneToMany(() => UserContact, (uc) => uc.owner, { cascade: true })
+    contacts: UserContact[];
 }

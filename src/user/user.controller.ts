@@ -1,7 +1,9 @@
-import { Body, Controller, Get, HttpCode, Post, Query } from "@nestjs/common";
+import { Body, Controller, Get, HttpCode, Param, Post } from "@nestjs/common";
 import { UserService } from "./user.service";
-import { RegisterDto } from "./DTO/register.dto";
-import { LoginDto } from "./DTO/login.dto";
+import { RegisterDto } from "./DTO/register";
+import { LoginDto } from "./DTO/login";
+import { AddUserContactDto, AddUserContactParams } from "./DTO/add-user-contact";
+import { GetUserContactsParams } from "./DTO/get-user-contact";
 
 @Controller('user')
 export class UserController {
@@ -13,7 +15,20 @@ export class UserController {
 
     @Post('login')
     @HttpCode(200)
-    public async login(@Body() loginDto: LoginDto){
+    public async login(@Body() loginDto: LoginDto) {
         return this.userService.login(loginDto.secureChatNumber, loginDto.password);
+    }
+
+    @Post(':userId/contact')
+    public async addUserContact(
+        @Body() addContactDto: AddUserContactDto,
+        @Param() addContactParams: AddUserContactParams
+    ) {
+        return this.userService.addUserContact(addContactParams.userId, addContactDto.contactNumber, addContactDto.nickName);
+    }
+
+    @Get(':userId/contact')
+    getUserContacts(@Param() getUserContactsParams: GetUserContactsParams) {
+        return this.userService.getUserContacts(getUserContactsParams.userId);
     }
 }
