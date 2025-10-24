@@ -26,7 +26,7 @@ export class UserService {
     public async login(secureChatNumber: string, password: string) {
         try {
             const user = await this.userRepo.findOne({ where: { secureChatNumber, password } });
-            if (user) return { loginStatus: true };
+            if (user) return { loginStatus: true, loggedUser: plainToInstance(User, user) };
         } catch (error) {
             throw error;
         }
