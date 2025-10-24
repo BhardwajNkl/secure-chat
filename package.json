@@ -24,12 +24,16 @@
     "start:with-migrations": "npm run migration:run && npm run start"
   },
   "dependencies": {
+    "@nestjs/cache-manager": "^3.0.1",
     "@nestjs/common": "^11.0.1",
     "@nestjs/config": "^4.0.2",
     "@nestjs/core": "^11.0.1",
     "@nestjs/platform-express": "^11.0.1",
     "@nestjs/platform-fastify": "^11.1.1",
+    "@nestjs/platform-socket.io": "^11.1.7",
     "@nestjs/typeorm": "^11.0.0",
+    "@nestjs/websockets": "^11.1.7",
+    "cache-manager": "^7.2.4",
     "class-transformer": "^0.5.1",
     "mysql2": "^3.15.2",
     "reflect-metadata": "^0.2.2",

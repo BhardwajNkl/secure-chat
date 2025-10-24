@@ -16,7 +16,7 @@ import { TypeOrmModule } from "@nestjs/typeorm";
                     database:"secure_chat",
                     synchronize: false,
                     autoLoadEntities:true, // Will automatically load any entity that is registered using TypeOrmModule.forFeature
-                    logging: true,
+                    logging: false,
                 }
             }
         })
